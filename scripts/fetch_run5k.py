@@ -14,7 +14,9 @@ API = 'https://run5k.run/api'
 def get(path):
     for attempt in range(3):
         try:
-            request = urllib.request.Request(API + path, headers={'User-Agent': 'Mozilla/5.0 (compatible; Run5kResultsUpdater/2.0)', 'Accept': 'application/json'})
+            separator = '&' if '?' in path else '?'
+            url = API + path + separator + '_refresh=' + str(time.time_ns())
+            request = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0 (compatible; Run5kResultsUpdater/2.1)', 'Accept': 'application/json', 'Cache-Control': 'no-cache, no-store, max-age=0', 'Pragma': 'no-cache'})
             with urllib.request.urlopen(request, timeout=30) as response:
                 return json.load(response)
         except Exception:

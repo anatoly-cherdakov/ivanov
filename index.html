@@ -3039,7 +3039,7 @@ function showYear(year, button){
       known.add(key(r));additions.push({r,raw});
     });
     additions.sort((a,b)=>dateKey(a.r.date).localeCompare(dateKey(b.r.date)));
-    additions.forEach(({r,raw})=>{insert(r);if(!baselineKeys.has(key(r)))restored.set(key(r),raw);});
+    additions.forEach(({r,raw})=>{insert(r);if(window.addUpdatedRaceMarker)window.addUpdatedRaceMarker({date:r.date,place:r.place,system:r.system,city:r.city,time:r.time,latitude:r.latitude,longitude:r.longitude});if(!baselineKeys.has(key(r)))restored.set(key(r),raw);});
     if(additions.length)updateStats();
     return additions.length;
   }

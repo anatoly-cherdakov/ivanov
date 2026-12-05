@@ -1,5 +1,10 @@
 name: Обновление результатов Владимира Иванова
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/fetch_run5k.py'
+      - '.github/workflows/refresh-run5k.yml'
   schedule:
     - cron: '7,22,37,52 * * * *'
   workflow_dispatch:
